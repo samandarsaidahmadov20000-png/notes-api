@@ -1,3 +1,4 @@
+require("dotenv").config();
 const connectDB = require("./db");
 const express = require("express");
 const noteRoutes = require("./routes/notes");
@@ -13,6 +14,6 @@ app.use("/notes", noteRoutes);
 
 app.use("/auth", authRoutes)
 
-app.listen(3000, () => {
+app.listen(process.env.PORT, () => {
   console.log("Server running on http://localhost:3000");
 });

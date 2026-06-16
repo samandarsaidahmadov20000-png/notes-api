@@ -31,17 +31,14 @@ const loginUser = async (req, res) => {
     }
 
     const findUser = await bcrypt.compare(password, user.password);
-    
-    if(!findUser) {
-       return res.status(400).json({message: "invalid password or email"})
+
+    if (!findUser) {
+      return res.status(400).json({ message: "invalid password or email" });
     }
 
-
-    const token = jwt.sign(
-      {userId: user._id},
-      "secret123",
-      { expiresIn: "4h" },
-    );
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "4h",
+    });
 
     res.status(200).json(token);
   } catch (err) {
