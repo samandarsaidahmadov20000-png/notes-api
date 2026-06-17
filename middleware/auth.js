@@ -14,6 +14,9 @@ const authenticateToken = (req, res, next) => {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
     req.user = decoded;
+    console.log(req.user.userId);
+    
+
     next();
   } catch (err) {
     res.status(403).json({ message: "invalid" });
